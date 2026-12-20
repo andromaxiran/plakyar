@@ -79,7 +79,13 @@ class GuardhouseViewModel(application: Application) : AndroidViewModel(applicati
     GuardhouseRepository(db.guardhouseDao())
   }
 
-  private val plateAnalyzer = OfflinePlateAnalyzer()
+  private val plateAnalyzer = OfflinePlateAnalyzer(application)
+
+  init {
+    viewModelScope.launch(kotlinx.coroutines.Dispatchers.Default) {
+      plateAnalyzer.warmUp()
+    }
+  }
 
   private val _liveCandidate = MutableStateFlow<ParsedPlateCandidate?>(null)
   val liveCandidate: StateFlow<ParsedPlateCandidate?> = _liveCandidate.asStateFlow()
@@ -212,7 +218,7 @@ class GuardhouseViewModel(application: Application) : AndroidViewModel(applicati
   fun processCameraFrame(imageProxy: ImageProxy) {
     val now = System.currentTimeMillis()
     val captureRequested = pendingCaptureSnapshot
-    if (!captureRequested && (_activeScanDraft.value != null || now - lastAnalyzedTimestampMs < 450L)) {
+    if (!captureRequested && (_activeScanDraft.value != null || now - lastAnalyzedTimestampMs < 240L)) {
       imageProxy.close()
       return
     }
@@ -221,24 +227,20 @@ class GuardhouseViewModel(application: Application) : AndroidViewModel(applicati
     }
     lastAnalyzedTimestampMs = now
 
-    viewModelScope.launch {
-      try {
-        val output = plateAnalyzer.analyzeImageProxy(imageProxy, captureCropBitmap = captureRequested)
-        if (output.candidate != null) {
-          _liveCandidate.value = output.candidate
-        }
-        if (captureRequested) {
-          val initialPlate = output.candidate?.plate ?: _liveCandidate.value?.plate ?: IranianPlate()
-          openScanDraft(
-            plate = initialPlate,
-            source = ScanSource.CAMERA,
-            croppedBitmap = output.croppedPlateBitmap,
-            confidence = output.candidate?.confidence,
-            rawText = output.candidate?.rawText.orEmpty(),
-          )
-        }
-      } finally {
-        imageProxy.close()
+    val output = plateAnalyzer.analyzeImageProxySync(imageProxy, captureCropBitmap = captureRequested)
+    if (output.candidate != null) {
+      _liveCandidate.value = output.candidate
+    }
+    if (captureRequested) {
+      val initialPlate = output.candidate?.plate ?: _liveCandidate.value?.plate ?: IranianPlate()
+      viewModelScope.launch {
+        openScanDraft(
+          plate = initialPlate,
+          source = ScanSource.CAMERA,
+          croppedBitmap = output.croppedPlateBitmap,
+          confidence = output.candidate?.confidence,
+          rawText = output.candidate?.rawText.orEmpty(),
+        )
       }
     }
   }

@@ -13,6 +13,8 @@ import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
+import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.animation.AnimatedVisibility
@@ -231,8 +233,18 @@ private fun CameraGuardScannerView(
           val cameraProvider = cameraProviderFuture.get()
           val preview =
             Preview.Builder().build().also { it.surfaceProvider = previewView.surfaceProvider }
+          val analysisResolution =
+            ResolutionSelector.Builder()
+              .setResolutionStrategy(
+                ResolutionStrategy(
+                  android.util.Size(1280, 720),
+                  ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER,
+                )
+              )
+              .build()
           val analysis =
             ImageAnalysis.Builder()
+              .setResolutionSelector(analysisResolution)
               .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
               .build()
               .also { imageAnalysis ->

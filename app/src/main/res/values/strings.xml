@@ -1,0 +1,54 @@
+<resources>
+    <string name="app_name">پلاک‌یار</string>
+    <string name="nav_scanner">اسکنر</string>
+    <string name="nav_watchlist">لیست پلاک‌ها</string>
+    <string name="nav_history">تاریخچه تردد</string>
+
+    <string name="scanner_title">اسکنر نگهبانی</string>
+    <string name="scanner_guide_hint">پلاک خودرو را درون کادر تراز قرار دهید</string>
+    <string name="scanner_auto_active">تشخیص خودکار فعال است</string>
+    <string name="scanner_paused">متوقف</string>
+    <string name="scanner_capture">ثبت و بررسی</string>
+    <string name="scanner_gallery">از گالری</string>
+    <string name="scanner_manual_entry">ورود دستی سریع</string>
+    <string name="scanner_torch">چراغ‌قوه</string>
+    <string name="scanner_permission_title">دسترسی به دوربین برای اسکن پلاک</string>
+    <string name="scanner_permission_desc">برای خواندن خودکار پلاک خودروها با دوربین گوشی، دسترسی دوربین را فعال کنید. همچنین می‌توانید بدون دوربین از گالری یا ورود دستی استفاده کنید.</string>
+    <string name="scanner_permission_grant">فعال‌سازی دوربین</string>
+    <string name="scanner_permission_settings">تنظیمات برنامه</string>
+
+    <string name="plate_iran_header">ایران</string>
+    <string name="plate_iran_en">I.R. IRAN</string>
+
+    <string name="status_allowed">مجاز</string>
+    <string name="status_alert">هشدار / مسدود</string>
+    <string name="status_vip">ویژه / تشریفات</string>
+    <string name="status_guest">ناشناس / مهمان</string>
+
+    <string name="action_log_entry">ثبت ورود</string>
+    <string name="action_log_exit">ثبت خروج</string>
+    <string name="action_add_to_watchlist">افزودن به لیست پلاک‌ها</string>
+    <string name="action_edit_plate">ویرایش پلاک</string>
+    <string name="action_rescan">اسکن مجدد</string>
+    <string name="action_save">ذخیره</string>
+    <string name="action_cancel">انصراف</string>
+    <string name="action_delete">حذف</string>
+
+    <string name="watchlist_title">لیست پلاک‌های نگهبانی</string>
+    <string name="watchlist_search_hint">جستجوی شماره پلاک، مالک یا واحد...</string>
+    <string name="watchlist_empty_title">لیست پلاک‌ها خالی است</string>
+    <string name="watchlist_empty_desc">پلاک‌های مجاز (ساکنین و کارمندان) یا پلاک‌های مسدود و هشداردهنده را اضافه کنید تا هنگام اسکن فوراً شناسایی شوند.</string>
+    <string name="watchlist_add_plate">افزودن پلاک جدید</string>
+
+    <string name="history_title">تاریخچه تردد خودروها</string>
+    <string name="history_search_hint">جستجو در گزارش تردد...</string>
+    <string name="history_empty_title">هنوز ترددی ثبت نشده است</string>
+    <string name="history_empty_desc">پس از اسکن یا ثبت دستی هر پلاک، ورود و خروج خودروها با زمان دقیق در اینجا ذخیره می‌شود.</string>
+    <string name="history_clear_all">پاک‌سازی تاریخچه</string>
+
+    <string name="field_owner_name">نام مالک / راننده</string>
+    <string name="field_unit_dept">واحد / بخش / شرکت</string>
+    <string name="field_vehicle_model">مدل و رنگ خودرو</string>
+    <string name="field_note">توضیحات / علت هشدار</string>
+    <string name="field_plate_status">وضعیت دسترسی</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "پلاک‌یار",
+  "description": "اپلیکیشن پلاک‌خوان فارسی نگهبانی و کنترل تردد آفلاین با لیست پلاک‌های مجاز و هشداردهنده",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
